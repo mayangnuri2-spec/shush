@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Chichi 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Georgia', serif;
+/* ROCKET SPARKLES */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffd1e8 0%, rgba(255,209,232,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: sparkleFade 1.2s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  from {
+    opacity: 1;
+    transform: scale(1) translate(0,0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.3) translate(-20px, 20px);
+  }
+}
+
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at bottom, #0b0d2b, #000);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffc0da;
+  text-align: center;
+}
+
+/* STARS */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: blink 2.5s infinite ease-in-out;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* HELLO KITTY ROCKET */
+.kitty {
+  position: fixed;
+  bottom: -140px;
+  right: -120px;
+  width: 220px;
+  opacity: 0.9;
+  animation: rocketFly 16s linear infinite;
+  z-index: 1;
+}
+
+@keyframes rocketFly {
+  from { transform: translate(0,0) rotate(0deg); }
+  to { transform: translate(-130vw,-130vh) rotate(12deg); }
+}
+
+.content {
+  z-index: 2;
+  padding: 20px;
+  max-width: 95%;
+}
+
+h1 { font-size: 2.4rem; margin-bottom: 20px; }
+
+p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  min-height: 2.6em;
+}
+
+.heart { font-size: 1.8rem; animation: pulse 1.5s infinite; }
+@keyframes pulse { 50% { transform: scale(1.2); } }
+
+.valentine {
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1.5s ease;
+}
+
+.valentine.show { opacity: 1; transform: translateY(0); }
+
+.buttons {
+  margin-top: 25px;
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn { background: #ff8fb1; color: white; }
+
+#noBtn {
+  background: #555;
+  color: white;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.no-text { margin-top: 15px; font-size: 0.95rem; }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0c8f7c9b65.mp3">
+</audio>
+
+<audio id="cheer">
+  <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c7a8e0.mp3">
+</audio>
+
+<!-- MAKE SURE THIS IMAGE FILE EXISTS -->
+<img src="hello-kitty-rocket.png" class="kitty" alt="Hello Kitty Rocket">
+
+<div class="stars"></div>
+
+<div class="content">
+  <h1 id="name"></h1>
+  <p id="line"></p>
+  <div class="heart">💗</div>
+
+  <div class="valentine" id="valentineBox">
+    <h2>Will you be my Valentine?</h2>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+    <div class="no-text" id="noText"></div>
+  </div>
+</div>
+
+<script>
+// STAR CREATOR
+function createStars(container, count = 160) {
+  container.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+
+    if (Math.random() < 0.05) {
+      s.style.width = '3px';
+      s.style.height = '3px';
+      s.style.animationDuration = '1.2s';
+      s.style.boxShadow = '0 0 6px white';
+// ROCKET SPARKLES TRAIL
+const rocket = document.querySelector('.kitty');
+
+setInterval(() => {
+  if (!rocket) return;
+
+  const rect = rocket.getBoundingClientRect();
+
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+
+  // Spawn behind the rocket flame
+  sparkle.style.left = rect.right - 30 + Math.random() * 10 + 'px';
+  sparkle.style.top = rect.bottom - 30 + Math.random() * 10 + 'px';
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 1200);
+}, 120);
+
+    }
+    container.appendChild(s);
+  }
+}
+
+createStars(document.querySelector('.stars'));
+
+// NAME TYPE
+const nameText = "Chichi 💖";
+let n = 0;
+const nameEl = document.getElementById('name');
+const nameTimer = setInterval(() => {
+  nameEl.textContent += nameText[n++];
+  if (n === nameText.length) clearInterval(nameTimer);
+}, 140);
+
+// LOVE LINES
+const lines = [
+  "I love you more than I ever thought I could love another human being.",
+  "Every single day, I still can’t believe the universe trusted me with you.",
+  "Being with you feels safe, warm, and right — like my heart finally found home.",
+  "I’m endlessly grateful I get to spend my life loving someone as amazing as you.",
+  "And yes… my favorite little hamster 🐹, who owns my entire heart."
+];
+
+let index = 0;
+const lineEl = document.getElementById('line');
+
+function typeLine(text, next) {
+  lineEl.textContent = "";
+  let i = 0;
+  const typer = setInterval(() => {
+    lineEl.textContent += text[i++];
+    if (i === text.length) {
+      clearInterval(typer);
+      setTimeout(next, 4000);
+    }
+  }, 40);
+}
+
+function start() {
+  typeLine(lines[index], () => {
+    index++;
+    if (index < lines.length) start();
+    else document.getElementById('valentineBox').classList.add('show');
+  });
+}
+setTimeout(start, 1500);
+
+// MUSIC (once, survives YES)
+let musicStarted = false;
+document.body.addEventListener('click', () => {
+  if (!musicStarted) {
+    document.getElementById('bgMusic').play();
+    musicStarted = true;
+  }
+});
+
+// BUTTONS
+let noCount = 0;
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const noText = document.getElementById('noText');
+
+const guilt = [
+  "That hurt.",
+  "Wow okay.",
+  "Think again.",
+  "This button is panicking.",
+  "The universe disagrees.",
+  "Your hamster is disappointed 🐹"
+];
+
+noBtn.onclick = () => {
+  noCount++;
+  noText.textContent = guilt[Math.min(noCount - 1, guilt.length - 1)];
+  yesBtn.style.transform = `scale(${1 + noCount * 0.15})`;
+  noBtn.style.transform = `scale(${Math.max(0.4, 1 - noCount * 0.15)})`;
+  noBtn.style.left = Math.random() * 60 + 20 + '%';
+  noBtn.style.top = Math.random() * 40 + 'px';
+};
+
+yesBtn.onclick = () => {
+  document.getElementById('cheer').play();
+  document.getElementById('bgMusic').play();
+
+  document.body.innerHTML = `
+    <div class="stars"></div>
+    <div style="z-index:2;position:relative;height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    align-items:center;color:#ffc0da;text-align:center;padding:20px;">
+      <h1>YAYYYY 💖🚀</h1>
+      <p style="font-size:1.3rem;margin-top:15px;">
+        I knew it.<br>
+        You’re officially stuck with me now —<br>
+        your emotionally attached human,<br>
+        full-time hamster admirer 🐹,<br>
+        and forever Valentine.
+      </p>
+
+      <p style="font-size:1rem;opacity:0.85;margin-top:25px;max-width:500px;">
+        “Love is patient, love is kind. It does not envy, it does not boast,
+        it is not proud. It always protects, always trusts, always hopes,
+        always perseveres.”<br>
+        <em>— 1 Corinthians 13:4–7</em>
+      </p>
+    </div>
+  `;
+
+  createStars(document.querySelector('.stars'), 180);
+};
+</script>
+
+</body>
+</html>
